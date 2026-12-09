@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "forge",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "/private/tmp/claude-502/s/001784252546/scratchpad/devserver.py",
+        "4178",
+        "/Users/levikaufman/Workout"
+      ],
+      "port": 4178
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Forge">
+<meta name="description" content="Private training, physique and recovery tracker.">
+<title>Forge</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="locked">
+
+<!-- ============ LOCK ============ -->
+<div id="lock" class="on">
+  <div class="mark">F</div>
+  <div style="text-align:center">
+    <h2 id="lock-title">Enter your PIN</h2>
+    <p class="faint tiny" id="lock-sub" style="margin:6px 0 0">Everything in here stays on this device.</p>
+  </div>
+  <div class="pindots" id="pindots"><i></i><i></i><i></i><i></i></div>
+  <div class="keypad" id="keypad">
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+    <button class="wide" id="k-face">Face ID</button>
+    <button data-k="0">0</button>
+    <button class="wide" data-k="del">Delete</button>
+  </div>
+  <p class="faint tiny hide" id="lock-hint"></p>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hide">
+
+  <!-- ---------- TODAY ---------- -->
+  <section class="view active" id="v-today">
+    <div class="topbar">
+      <div><h1 id="t-day">Today</h1><div class="sub" id="t-date"></div></div>
+      <button class="btn xs ghost" id="t-lock">Lock</button>
+    </div>
+    <div id="t-body"></div>
+  </section>
+
+  <!-- ---------- TRAIN ---------- -->
+  <section class="view" id="v-train">
+    <div class="topbar">
+      <div><h1>Train</h1><div class="sub" id="tr-sub"></div></div>
+      <button class="btn xs ghost" id="tr-history">History</button>
+    </div>
+    <div id="tr-body"></div>
+  </section>
+
+  <!-- ---------- PHOTOS ---------- -->
+  <section class="view" id="v-photos">
+    <div class="topbar">
+      <div><h1>Photos</h1><div class="sub" id="ph-sub"></div></div>
+    </div>
+    <div id="ph-body"></div>
+  </section>
+
+  <!-- ---------- BODY ---------- -->
+  <section class="view" id="v-body">
+    <div class="topbar">
+      <div><h1>Body</h1><div class="sub" id="bd-sub"></div></div>
+    </div>
+    <div class="seg" id="bd-tabs" style="margin-bottom:14px">
+      <button data-bt="me" class="on">Me</button>
+      <button data-bt="model">3D</button>
+      <button data-bt="spin">360</button>
+      <button data-bt="compare">Compare</button>
+      <button data-bt="measure">Tape</button>
+    </div>
+    <div id="bd-body"></div>
+  </section>
+
+  <!-- ---------- ME ---------- -->
+  <section class="view" id="v-me">
+    <div class="topbar"><div><h1>Me</h1><div class="sub">Setup, food, habits, backup</div></div></div>
+    <div id="me-body"></div>
+  </section>
+
+</div>
+
+<!-- ============ TAB BAR ============ -->
+<nav id="tabbar" class="hide">
+  <button data-v="today" class="on">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>Today</button>
+  <button data-v="train">
+    <svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Train</button>
+  <button data-v="photos">
+    <svg viewBox="0 0 24 24"><path d="M3 8.5A2 2 0 0 1 5 6.5h2l1.3-2h7.4L17 6.5h2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.4"/></svg>Photos</button>
+  <button data-v="body">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2.2"/><path d="M12 7v6M7.5 9.5 12 8l4.5 1.5M9.5 21l1.4-8M14.5 21l-1.4-8"/></svg>Body</button>
+  <button data-v="me">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.8 3.9-5.6 7.5-5.6s6.6 1.8 7.5 5.6"/></svg>Me</button>
+</nav>
+
+<!-- ============ CAMERA ============ -->
+<div id="camwrap">
+  <video id="camvideo" playsinline muted></video>
+  <img id="ghost" alt="">
+  <svg id="camguide" viewBox="0 0 300 400" preserveAspectRatio="none">
+    <g stroke="rgba(255,255,255,.22)" stroke-width="1" fill="none">
+      <line x1="100" y1="0" x2="100" y2="400"/><line x1="200" y1="0" x2="200" y2="400"/>
+      <line x1="0" y1="133" x2="300" y2="133"/><line x1="0" y1="267" x2="300" y2="267"/>
+    </g>
+  </svg>
+  <div id="camtop">
+    <button class="cam-x" id="cam-close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div style="text-align:center;flex:1">
+      <div class="lbl" id="cam-label"></div>
+      <div class="tiny" id="cam-hint" style="color:rgba(255,255,255,.62);font-weight:500"></div>
+    </div>
+    <button class="cam-x" id="cam-flip"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h12M20 16v2a2 2 0 0 1-2 2H6"/><path d="M17 1.5 20.5 5 17 8.5M7 15.5 3.5 19 7 22.5"/></svg></button>
+  </div>
+  <div id="cambot">
+    <div class="row between" style="margin-bottom:6px">
+      <button class="btn xs ghost" id="cam-ghost-t" style="color:#fff;border-color:rgba(255,255,255,.25)">Ghost on</button>
+      <div class="tiny num" id="cam-tilt" style="color:rgba(255,255,255,.7);font-weight:650"></div>
+      <button class="btn xs ghost" id="cam-timer" style="color:#fff;border-color:rgba(255,255,255,.25)">10s</button>
+    </div>
+    <div class="chips" id="cam-queue" style="justify-content:center"></div>
+    <button id="shutter" aria-label="Capture"></button>
+  </div>
+</div>
+
+<!-- ============ SHEET ============ -->
+<div id="sheet"><div id="sheet-panel"><div class="grab"></div><div id="sheet-content"></div></div></div>
+<div id="toast"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
